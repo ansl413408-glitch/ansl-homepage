@@ -53,9 +53,30 @@ img{max-width:100%;display:block}
 }
 .hd-inner{max-width:1300px;margin:0 auto;padding:0 32px;display:flex;align-items:flex-start;gap:30px}
 
-.logo{display:flex;flex-direction:column;justify-content:center;height:var(--hd-h);text-decoration:none;flex:0 0 auto}
-.logo b{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
-.logo small{font-size:10.5px;color:var(--muted);margin-top:1px;letter-spacing:.01em}
+/* 로고 : 서울대 정장 | ANSL  (정장과 연구실명은 구분선으로 분리) */
+.logo{display:flex;align-items:center;gap:14px;height:var(--hd-h);text-decoration:none;flex:0 0 auto}
+.logo-em{height:48px;width:auto;flex:0 0 auto}
+.logo-em-w{display:none}                             /* 흰색 정장은 메인 히어로 위에서만 */
+.logo-tx{position:relative;display:flex;flex-direction:column;padding-left:15px}
+.logo-tx::before{content:"";position:absolute;left:0;top:50%;width:1px;height:34px;
+  transform:translateY(-50%);background:#cfd8e2}     /* 구분선 */
+.logo b{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:var(--accent)}
+.logo small{font-size:12px;color:var(--muted);margin-top:1px;letter-spacing:.01em}
+@media(max-width:600px){
+  .hd-inner{padding:0 20px;gap:12px}
+  .logo{gap:10px}
+  .logo-em{height:42px}
+  .logo-tx{padding-left:11px}
+  .logo small{font-size:10.5px}
+}
+@media(max-width:400px){                             /* 작은 휴대폰 : 메뉴 버튼이 밀리지 않게 */
+  .hd-inner{padding:0 16px;gap:8px}
+  .logo{gap:8px}
+  .logo-em{height:40px}
+  .logo-tx{padding-left:9px}
+  .logo small{font-size:10px}
+}
+@media(max-width:350px){.logo small{display:none}}
 
 .nav{display:flex;gap:4px;margin-left:auto}
 .col{min-width:132px;text-align:center}            /* 대표 카테고리 가운데 정렬 */
@@ -149,14 +170,17 @@ img{max-width:100%;display:block}
   opacity:.55;pointer-events:none;
 }
 .hero .wrap{position:relative;z-index:1;width:100%}   /* 히어로도 다른 섹션과 같은 폭/정렬 */
-.eyebrow{font-size:12px;letter-spacing:.24em;color:var(--accent);font-weight:700}
+.eyebrow{font-size:clamp(13px,1.25vw,18px);letter-spacing:.1em;line-height:1.5;color:var(--accent);font-weight:700}
+.eyebrow .dept{display:inline-block}              /* 좁은 화면에서 학과명이 중간에 끊기지 않게 */
+@media(max-width:700px){.eyebrow .dot{display:none}.eyebrow .dept{display:block}}
 .hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.1;letter-spacing:-.03em;
   font-weight:800;margin:16px 0 0}
 .hero .lead{color:var(--muted);font-size:16px;max-width:600px;margin:20px 0 0;line-height:1.8}
-.hero .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hero .cta{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+.hero .cta .btn{font-size:17px;padding:17px 34px}
 .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
-  font-size:10.5px;letter-spacing:.22em;color:var(--muted);text-align:center;z-index:1}
-.scroll-hint b{display:block;font-weight:400;font-size:17px;margin-top:6px;
+  font-size:14px;font-weight:600;letter-spacing:.2em;color:var(--muted);text-align:center;z-index:1}
+.scroll-hint b{display:block;font-weight:400;font-size:23px;line-height:1.3;margin-top:4px;
   animation:bob 1.7s var(--ease) infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
@@ -215,7 +239,7 @@ body.home .hero .lead{color:rgba(255,255,255,.80)}
 body.home .scroll-hint{color:#fff;text-shadow:0 1px 10px rgba(6,22,48,.55)}
 /* 좁은 화면에서 "Advanced Next- / generation" 처럼 끊기지 않도록 한 단계 줄임 */
 @media(max-width:900px){
-  body.home .hero h1{font-size:clamp(25px,6.6vw,44px)}
+  body.home .hero h1{font-size:clamp(20px,6.6vw,44px)}
 }
 
 /* 버튼 안 화살표 */
@@ -235,6 +259,9 @@ body.home:not(.scrolled) #hd{
   border-bottom:1px solid rgba(255,255,255,.22);
   box-shadow:none;
 }
+body.home:not(.scrolled) #hd .logo-em{display:none}
+body.home:not(.scrolled) #hd .logo-em-w{display:block}
+body.home:not(.scrolled) #hd .logo-tx::before{background:rgba(255,255,255,.45)}
 body.home:not(.scrolled) #hd .logo b{color:#fff}
 body.home:not(.scrolled) #hd .logo small{color:rgba(255,255,255,.70)}
 body.home:not(.scrolled) #hd .top{color:rgba(255,255,255,.92)}
@@ -285,7 +312,7 @@ body.home:not(.scrolled) #hd .sub a::after{background:#fff}
    ============================================================ */
 section{padding:110px 0}
 .sec-head{margin-bottom:44px}
-.sec-head .k{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+.sec-head .k{font-size:14px;letter-spacing:.2em;color:var(--accent);font-weight:700}
 .sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;margin:10px 0 0}
 .sec-head p{color:var(--muted);margin:12px 0 0;font-size:16.5px;max-width:680px}
 
@@ -344,7 +371,7 @@ section{padding:110px 0}
   text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .rc-no{
   display:inline-block;margin-top:15px;padding:6px 14px;border-radius:999px;
-  font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  font-size:12.5px;font-weight:800;letter-spacing:.1em;
   background:var(--tone,var(--accent));color:#fff;
 }
 /* 펼쳐질 때 나타나는 부분 (설명 + More View) */
@@ -356,9 +383,9 @@ section{padding:110px 0}
 .rc-extra>div{overflow:hidden}
 .rcard:hover .rc-extra{grid-template-rows:1fr; opacity:1}
 .rcard:focus-visible .rc-extra{grid-template-rows:1fr; opacity:1}
-.rc-extra p{margin:18px 0 0;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.87)}
+.rc-extra p{margin:18px 0 0;font-size:15px;line-height:1.7;color:rgba(255,255,255,.87)}
 .rc-more{display:inline-block;margin-top:20px;padding-bottom:6px;
-  font-size:12.5px;font-weight:700;letter-spacing:.04em;
+  font-size:14px;font-weight:700;letter-spacing:.04em;
   border-bottom:1px solid rgba(255,255,255,.55)}
 
 /* 모바일 : 세로로 쌓고 설명을 항상 보여줌 (터치기기는 hover가 없음) */
@@ -393,9 +420,9 @@ section{padding:110px 0}
   object-fit:cover;padding:0}
 .pub:hover .thumb .img{transform:scale(1.08)}      /* 이미지만 확대, 테두리는 고정 */
 .pub .body{padding:16px 18px 20px}
-.pub .j{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.pub .j{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.02em}
 .pub .t{font-size:15px;font-weight:700;margin-top:6px;line-height:1.5}
-.pub .a{font-size:13px;color:var(--muted);margin-top:8px}
+.pub .a{font-size:14px;color:var(--muted);margin-top:8px}
 
 /* 논문 리스트 (Publications 페이지용) */
 .plist{list-style:none;padding:0;margin:0}

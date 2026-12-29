@@ -9,8 +9,17 @@
      전체 페이지에 동시에 반영됩니다.
    ============================================================ */
 
-/* ── 로고 (좌측 상단) ─────────────────────────────────────── */
-var LOGO = { title: 'ANSL', sub: 'Advanced Next-generation Semiconductor Lab' };
+/* ── 로고 (좌측 상단) ───────────────────────────────────────
+   emblem      : 흰 헤더에서 쓰는 서울대 정장 (남색)
+   emblemWhite : 메인 히어로 사진 위에서 쓰는 정장 (흰색)
+   ※ 서울대 UI 가이드의 정장 최소 크기는 높이 10mm(약 38px) 입니다.
+--------------------------------------------------------------- */
+var LOGO = {
+  title: 'ANSL',
+  sub: 'Advanced Next-generation Semiconductor Lab',
+  emblem: 'snu_ui_download.png',
+  emblemWhite: 'snu-emblem-white.png'
+};
 
 /* ── 상단 메뉴 구성 ───────────────────────────────────────────
    label : 상위 카테고리 (대문자)
@@ -94,7 +103,11 @@ function fileOf(href) {
 
   mount.innerHTML = '' +
     '<div class="hd-inner">' +
-      '<a class="logo" href="index"><b>' + LOGO.title + '</b><small>' + LOGO.sub + '</small></a>' +
+      '<a class="logo" href="index">' +
+        '<img class="logo-em" src="' + LOGO.emblem + '" width="46" height="48" alt="Seoul National University">' +
+        '<img class="logo-em logo-em-w" src="' + LOGO.emblemWhite + '" width="46" height="48" alt="Seoul National University">' +
+        '<span class="logo-tx"><b>' + LOGO.title + '</b><small>' + LOGO.sub + '</small></span>' +
+      '</a>' +
       '<button class="burger" aria-label="menu">☰</button>' +
       '<nav class="nav">' + cols + '</nav>' +
     '</div>';
